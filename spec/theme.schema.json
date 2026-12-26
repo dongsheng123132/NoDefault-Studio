@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ND Theme JSON v1–v4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "title", "plate", "finish", "accent", "nightAccent"],
+  "properties": {
+    "version": {"type": "integer", "enum": [1,2,3,4]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 24, "pattern": "\\S"},
+    "plate": {"type": "string", "minLength": 1, "maxLength": 12, "pattern": "\\S"},
+    "finish": {"enum": ["navy","pine","wine","onyx"]},
+    "accent": {"enum": ["silver","brass","copper"]},
+    "nightAccent": {"enum": ["moon","amber"]},
+    "motif": {"enum": ["lunar","twinGlow"]},
+    "layout": {"enum": ["standard","left","right"]},
+    "motion": {"enum": ["still","mechanical"]},
+    "clockTap": {"enum": ["movement","tubeTest"]},
+    "minuteGlow": {"enum": ["steady","ember"]},
+    "composition": {"enum": ["estuary","corona"]},
+    "surface": {"enum": ["ink","foil"]},
+    "opening": {"enum": ["rise","set"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"version": {"enum": [1,2]}}},
+      "then": {"properties": {"finish": {"not": {"const": "onyx"}}}}
+    },
+    {
+      "if": {"properties": {"version": {"const": 1}}},
+      "then": {"maxProperties": 6},
+      "else": {"required": ["motif","layout","motion"]}
+    },
+    {
+      "if": {"properties": {"version": {"const": 2}}},
+      "then": {"maxProperties": 9}
+    },
+    {
+      "if": {"properties": {"version": {"const": 3}}},
+      "then": {"maxProperties": 11, "required": ["clockTap","minuteGlow"], "properties": {"motif": {"const": "twinGlow"}}}
+    },
+    {
+      "if": {"properties": {"version": {"const": 4}}},
+      "then": {"maxProperties": 12, "required": ["composition","surface","opening"], "properties": {"motif": {"const": "lunar"}, "layout": {"const": "standard"}}}
+    }
+  ]
+}

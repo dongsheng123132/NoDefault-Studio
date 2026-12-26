@@ -1,0 +1,25 @@
+{
+  "maxBytes" : 2048,
+  "paper" : {
+    "minimumBuild" : 5,
+    "themeVersion" : 4
+  },
+  "products" : [
+    "calculator",
+    "camera",
+    "clock",
+    "instruments",
+    "paper",
+    "record",
+    "tide"
+  ],
+  "proofMode" : "composition",
+  "proofs" : {
+    "paper" : "macOS"
+  },
+  "rights" : "RIGHTS.md",
+  "schema" : "spec/theme.schema.json",
+  "skill" : "skills/nd-studio/SKILL.md",
+  "themeVersion" : 2,
+  "version" : "1.3.0"
+}
